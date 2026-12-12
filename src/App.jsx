@@ -1,8 +1,15 @@
 function App() {
-
   return (
-  <h1>Hola mundo</h1>
-  )
+    <div className="bg-slate-900 min-h-screen py-10 px-4">
+      <header className="text-center">
+        <h1 className="text-red-600 text-4xl font-black tracking-tight">Pokedex React + Tailwindcss</h1>
+        <p className="text-slate-300 mt-2">Buscá tu pokémon favorito usando PokéAPI</p>
+      </header>
+      <main>
+        
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
