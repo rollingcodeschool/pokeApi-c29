@@ -13,7 +13,7 @@ function App() {
 
   const consultarAPI = async () => {
     //consultar a la api
-    const response = await fetch("https://pokeapi.co/api/v2/pokemon/1");
+    const response = await fetch("https://pokeapi.co/api/v2/pokemon/2");
     console.log(response);
 
     if(response.ok){
@@ -48,7 +48,7 @@ function App() {
       </header>
       <main className="max-w-4xl mx-auto mt-6">
         <FormularioBusqueda></FormularioBusqueda>
-        <PokemonCard></PokemonCard>
+        <PokemonCard pokemon={pokemon}></PokemonCard>
       </main>
     </div>
   );
