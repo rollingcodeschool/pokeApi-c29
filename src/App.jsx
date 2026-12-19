@@ -20,7 +20,18 @@ function App() {
       const data = await response.json()
       console.log(data)
       //formatear los datos
+      const formattedPokemon = {
+        id: data.id,
+        name: data.name,
+        image:
+          data.sprites.other["official-artwork"].front_default ||
+          data.sprites.front_default,
+        types: data.types.map((item) => item.type.name),
+        height: data.height / 10, // de decímetros a metros
+        weight: data.weight / 10, // de hectogramos a kilogramos
+      };
       //guardar en el state pokemon
+      setPokemon(formattedPokemon)
     }
   };
 
