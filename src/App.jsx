@@ -13,13 +13,13 @@ function App() {
     consultarAPI();
   }, []);
 
-  const consultarAPI = async () => {
+  const consultarAPI = async (nombrePokemon = 60) => {
     //consultar a la api
     try {
       setLoading(true)
       setError(null)
       setPokemon(null)
-      const response = await fetch("https://pokeapi.co/api/v2/pokemon/61");
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${nombrePokemon}`);
       console.log(response);
       if (response.ok) {
         const data = await response.json();
@@ -61,7 +61,7 @@ function App() {
         </p>
       </header>
       <main className="max-w-4xl mx-auto mt-6">
-        <FormularioBusqueda></FormularioBusqueda>
+        <FormularioBusqueda consultarAPI={consultarAPI}></FormularioBusqueda>
         {/* <p>mostrar error</p> */}
       
         {
