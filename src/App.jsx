@@ -5,33 +5,47 @@ import { useEffect } from "react";
 import { useState } from "react";
 
 function App() {
-  const [pokemon, setPokemon] = useState({});
+  const [pokemon, setPokemon] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-     consultarAPI();
+    consultarAPI();
   }, []);
 
   const consultarAPI = async () => {
     //consultar a la api
-    const response = await fetch("https://pokeapi.co/api/v2/pokemon/2");
-    console.log(response);
-
-    if(response.ok){
-      const data = await response.json()
-      console.log(data)
-      //formatear los datos
-      const formattedPokemon = {
-        id: data.id,
-        name: data.name,
-        image:
-          data.sprites.other["official-artwork"].front_default ||
-          data.sprites.front_default,
-        types: data.types.map((item) => item.type.name),
-        height: data.height / 10, // de decímetros a metros
-        weight: data.weight / 10, // de hectogramos a kilogramos
-      };
-      //guardar en el state pokemon
-      setPokemon(formattedPokemon)
+    try {
+      setLoading(true)
+      setError(null)
+      setPokemon(null)
+      const response = await fetch("https://pokeapi.co/api/v2/pokemon/60");
+      console.log(response);
+      if (response.ok) {
+        const data = await response.json();
+        console.log(data);
+        //formatear los datos
+        const formattedPokemon = {
+          id: data.id,
+          name: data.name,
+          image:
+            data.sprites.other["official-artwork"].front_default ||
+            data.sprites.front_default,
+          types: data.types.map((item) => item.type.name),
+          height: data.height / 10, // de decímetros a metros
+          weight: data.weight / 10, // de hectogramos a kilogramos
+        };
+        //guardar en el state pokemon
+        setPokemon(formattedPokemon);
+      }else{
+        //el caso del 404 pokemon que no existe
+        throw new Error('No encontramos ningún pokemon con ese nombre')
+      }
+    } catch (err) {
+      console.error(err);
+      setError(err.message)
+    } finally {
+      setLoading(false)
     }
   };
 
@@ -48,7 +62,14 @@ function App() {
       </header>
       <main className="max-w-4xl mx-auto mt-6">
         <FormularioBusqueda></FormularioBusqueda>
-        <PokemonCard pokemon={pokemon}></PokemonCard>
+        {/* <p>mostrar error</p> */}
+        {
+          error ? <p className="text-red-500">{error}</p> : null
+        }
+        {/* si tengo datos en pokemon mostramos la card */}
+        {
+          pokemon ? <PokemonCard pokemon={pokemon}></PokemonCard> : null
+        }
       </main>
     </div>
   );

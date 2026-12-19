@@ -41,13 +41,13 @@ const PokemonCard = ({ pokemon }) => {
           {pokemon.name}
         </h3>
         {/* badges de tipos */}
-        {/* <div className="mb-5">
+        <div className="mb-5">
           {pokemon.types.map((item) => (
-            <span className={`${TYPE_COLORS[type]} py-1 px-3 rounded-full mx-1 uppercase font-bold text-sm`} key={type}>
+            <span className={`${TYPE_COLORS[item]} py-1 px-3 rounded-full mx-1 uppercase font-bold text-sm`} key={item}>
               {item}
             </span>
           ))}
-        </div> */}
+        </div>
         {/* datos del pokemon */}
         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-300 text-sm">
           <div>
