@@ -19,7 +19,7 @@ function App() {
       setLoading(true)
       setError(null)
       setPokemon(null)
-      const response = await fetch("https://pokeapi.co/api/v2/pokemon/60");
+      const response = await fetch("https://pokeapi.co/api/v2/pokemon/61");
       console.log(response);
       if (response.ok) {
         const data = await response.json();
@@ -63,8 +63,9 @@ function App() {
       <main className="max-w-4xl mx-auto mt-6">
         <FormularioBusqueda></FormularioBusqueda>
         {/* <p>mostrar error</p> */}
+      
         {
-          error ? <p className="text-red-500">{error}</p> : null
+          error ? <p className="text-red-500 text-center bg-red-200 py-2 rounded-2xl mt-4">{error}</p> : null
         }
         {/* si tengo datos en pokemon mostramos la card */}
         {
